@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>Shared journal</h1>
+<p>This journal was shared with you via a JournalLoop share link.</p>
+{% for e in entries %}<article class="card"><h2>{{ e.title or '(untitled)' }}</h2><p class="meta">{{ e.created_at[:10] }}</p><div>{{ e.body[:300] | md | safe }}</div></article>
+{% else %}<p>This shared journal has no entries yet.</p>{% endfor %}
+{% endblock %}
