@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h1>🧪 JournalLoop Labs</h1>
+<p>Early, experimental features — the equivalent of Day One Labs. Toggle them on to try them.</p>
+<form method="post">
+{% for key, label in labs %}<p><label><input type="checkbox" name="lab" value="{{ key }}" {% if enabled.get(key) %}checked{% endif %}> {{ label }}</label></p>{% endfor %}
+<button>Save Labs settings</button></form>
+{% endblock %}
