@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Stats — beyond the original</h1>
+<p>Total entries: <strong>{{ total }}</strong> · Total words: <strong>{{ words }}</strong> · Streak: <strong>{{ streak }} days</strong></p>
+<h2>Mood tracking (extra — the original has no mood stats)</h2>
+<ul>{% for m, n in moods.items() %}<li>{{ m }}: {{ n }}</li>{% else %}<li>No moods logged yet.</li>{% endfor %}</ul>
+<h2>Entries by day</h2>
+<ul>{% for day, es in by_day.items()|sort(reverse=true) %}<li>{{ day }}: {{ es|length }} entr{{ 'y' if es|length==1 else 'ies' }}</li>{% endfor %}</ul>
+{% endblock %}

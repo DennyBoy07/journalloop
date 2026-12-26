@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/static/style.css">
+<title>{% block title %}JournalLoop{% endblock %}</title></head>
+<body>
+<header><a href="/" class="logo">📓 JournalLoop</a>
+<nav><a href="/">Entries</a> <a href="/today">Today</a> <a href="/calendar">Calendar</a>
+<a href="/on-this-day">On This Day</a> <a href="/map">Map</a> <a href="/stats">Stats</a>
+<a href="/search">Search</a> <a href="/journals">Journals</a> <a href="/templates">Templates</a>
+<a href="/ai/chat">Daily Chat</a> <a href="/import">Import</a> <a href="/labs">Labs</a>
+<a href="/settings">Settings</a></nav></header>
+<main>{% block content %}{% endblock %}</main>
+<footer><p>JournalLoop — free, local-first journal. Your data stays on your machine.
+<a href="/export/json">JSON</a> · <a href="/export/txt">Text</a> · <a href="/export/pdf">PDF</a> ·
+<a href="/export/book">Print book</a> · <a href="/backup">Backup</a></p></footer>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{});}</script>
+</body></html>

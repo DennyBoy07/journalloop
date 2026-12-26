@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<h1>Draw / handwritten entry</h1>
+<p>Draw with mouse or touch (Apple Pencil-style input on supported devices). Save to attach the drawing to your latest entry — pick the entry below.</p>
+<canvas id="c" width="800" height="400" style="border:1px solid #999;touch-action:none"></canvas><br>
+<button onclick="clearC()">Clear</button>
+<form method="post" action="/entry/1/drawing" id="df"><input type="hidden" name="image" id="img"></form>
+<p>Entry id to attach to: <input type="number" id="eid" value="1" min="1">
+<button onclick="saveD()">Save drawing to entry</button></p>
+<script>
+const cv=document.getElementById('c'), ctx=cv.getContext('2d'); ctx.lineWidth=3; ctx.lineCap='round';
+let drawing=false;
+cv.addEventListener('pointerdown', e=>{drawing=true; ctx.beginPath(); ctx.moveTo(e.offsetX,e.offsetY);});
+cv.addEventListener('pointermove', e=>{if(drawing){ctx.lineTo(e.offsetX,e.offsetY); ctx.stroke();}});
+cv.addEventListener('pointerup', ()=>drawing=false);
+function clearC(){ctx.clearRect(0,0,800,400);}
+function saveD(){document.getElementById('img').value=cv.toDataURL('image/png');
+  document.getElementById('df').action='/entry/'+document.getElementById('eid').value+'/drawing';
+  document.getElementById('df').submit();}
+</script>
+{% endblock %}

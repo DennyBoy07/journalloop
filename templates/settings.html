@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block content %}
+<h1>Settings</h1>
+<form method="post">
+<h2>Privacy</h2>
+<p>Passcode lock: <input name="passcode" value="{{ passcode }}" placeholder="Set a passcode (blank = off)"></p>
+<p><label><input type="checkbox" name="encryption" value="on" {% if encryption=='on' %}checked{% endif %}> End-to-end encryption at rest (AES-256-GCM / Fernet)</label><br>
+Encryption passphrase: <input type="password" name="enc_passphrase" placeholder="Your passphrase (never stored)">
+<small>Entries are encrypted with your passphrase. Lose it and encrypted entries cannot be read back.</small></p>
+<h2>Appearance</h2>
+<p>Dark mode: <select name="dark_mode"><option value="">Off</option><option value="on" {% if dark_mode=='on' %}selected{% endif %}>On</option></select>
+App icon: <select name="app_icon"><option value="default">Default 📓</option><option value="sunset" {% if app_icon=='sunset' %}selected{% endif %}>Sunset 🌅</option><option value="forest" {% if app_icon=='forest' %}selected{% endif %}>Forest 🌲</option><option value="mono" {% if app_icon=='mono' %}selected{% endif %}>Mono ⬛</option></select></p>
+<h2>AI (Gold features — bring your own key)</h2>
+<p>OpenAI-compatible endpoint: <input name="byok_endpoint" value="{{ byok_endpoint }}" placeholder="https://api.openai.com/v1" style="width:60%"><br>
+API key: <input type="password" name="byok_key" placeholder="sk-… (stored locally only)"><br>
+Model: <input name="byok_model" value="{{ byok_model }}"></p>
+<p><small>Without a key, every AI feature still works with the built-in local fallback (extractive summaries, keyword titles, rule-based chat). AI image generation is BYOK-only; without a key you get a generated gradient cover instead.</small></p>
+<p><button>Save settings</button></p></form>
+<h2>Backup &amp; sync</h2>
+<p><a href="/backup">⬇ Download full backup</a> · <a href="/sync/export">⬇ Sync file (export)</a></p>
+<form method="post" action="/restore" enctype="multipart/form-data"><input type="file" name="file" required> <button>Restore from backup</button></form>
+<form method="post" action="/sync/import" enctype="multipart/form-data"><input type="file" name="file" required> <button>Import sync file</button></form>
+<form method="post" action="/backup/auto"><button>Run automatic backup now</button></form>
+<p><small>Cloud backup in the original = a hosted service. Here backup is a local file you keep (download / restore above) plus scheduled local copies — no account, no server, nothing leaves your machine. Multi-device sync = export the sync file on one device and import it on another.</small></p>
+{% endblock %}

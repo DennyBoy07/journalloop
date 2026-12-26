@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>On This Day</h1>
+<p>Entries from this date in past years — the same idea as the original's home-screen widget, shown here as a widget-style panel.</p>
+{% for e in entries %}<article class="card"><h2><a href="/entry/{{ e.id }}">{{ e.title or '(untitled)' }}</a></h2><p class="meta">{{ e.created_at[:10] }}</p><div>{{ e.body[:250] | md | safe }}</div></article>
+{% else %}<p>No entries from this date in past years yet.</p>{% endfor %}
+{% endblock %}

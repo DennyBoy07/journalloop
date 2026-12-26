@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>Search</h1>
+<form method="get"><input name="q" value="{{ q }}" placeholder="Search entries…" style="width:60%">
+<select name="journal"><option value="">All journals</option>{% for j in journals %}<option value="{{ j.id }}">{{ j.name }}</option>{% endfor %}</select>
+<label><input type="checkbox" name="fav" value="1"> Favorites only</label>
+From <input type="date" name="from"> To <input type="date" name="to">
+<button>Search</button></form>
+{% for e in entries %}<article class="card"><h2><a href="/entry/{{ e.id }}">{{ e.title or '(untitled)' }}</a></h2><p class="meta">{{ e.created_at[:10] }}</p><div>{{ e.body[:250] | md | safe }}</div></article>
+{% else %}{% if q %}<p>No matches for “{{ q }}”.</p>{% endif %}{% endfor %}
+{% endblock %}

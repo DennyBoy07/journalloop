@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Map — everywhere you've journaled</h1>
+<p>When online, the map below loads OpenStreetMap tiles. Offline, the location list still works.</p>
+<div id="map" style="height:400px;border:1px solid #ccc"></div>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+try {
+  var map = L.map('map').setView([20, 0], 2);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18}).addTo(map);
+  {% for e in entries %}L.marker([{{ e.latitude }}, {{ e.longitude }}]).addTo(map).bindPopup('<a href="/entry/{{ e.id }}">{{ (e.title or "(untitled)")|e }}</a><br>{{ e.created_at[:10] }}');{% endfor %}
+} catch(e) { document.getElementById('map').innerHTML = '<p>Map needs internet (OpenStreetMap tiles). Locations are listed below.</p>'; }
+</script>
+<h2>Locations</h2>
+<ul>{% for e in entries %}<li><a href="/entry/{{ e.id }}">{{ e.title or '(untitled)' }}</a> — {{ e.location or (e.latitude|string + ', ' + e.longitude|string) }} ({{ e.created_at[:10] }})</li>
+{% else %}<li>No entries with a location yet. Add latitude/longitude when writing an entry.</li>{% endfor %}</ul>
+{% endblock %}

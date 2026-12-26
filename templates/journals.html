@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Journals</h1>
+{% for j in journals %}<div class="card"><h2><span style="color:{{ j.color }}">●</span> {{ j.name }}</h2>
+<p>Theme: {{ j.theme }} · Colour: {{ j.color }}</p>
+<form method="post" action="/journal/{{ j.id }}/theme">Colour: <input type="color" name="color" value="{{ j.color }}">
+Theme: <select name="theme"><option>default</option><option>minimal</option><option>dark</option><option>warm</option><option>forest</option></select>
+<button>Save theme</button></form>
+<form method="post" action="/journal/{{ j.id }}/share"><button>🔗 Create share link</button></form></div>{% endfor %}
+<h2>New journal</h2>
+<form method="post"><input name="name" placeholder="Journal name" required>
+<input type="color" name="color" value="#6c5ce7"><button>Create</button></form>
+<h2>Collections</h2>
+<ul>{% for c in collections %}<li>{{ c.name }} — journals {{ c.journal_ids }}</li>{% else %}<li>No collections yet.</li>{% endfor %}</ul>
+<form method="post" action="/collections"><input name="name" placeholder="Collection name" required>
+{% for j in journals %}<label><input type="checkbox" name="journal_ids" value="{{ j.id }}"> {{ j.name }}</label> {% endfor %}
+<button>Create collection</button></form>
+{% endblock %}

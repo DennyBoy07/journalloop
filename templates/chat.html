@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h1>💬 Daily Chat</h1>
+<p>Talk about your day — the chat asks about it, and can turn the answers into an entry. Works with the local rule-based companion; add a BYOK key in Settings for a full LLM.</p>
+<div>{% for m in history %}<p><strong>{{ m.role }}:</strong> {{ m.content }}</p>{% endfor %}</div>
+<form method="post"><input name="message" placeholder="Tell me about your day…" style="width:70%" required> <button>Send</button></form>
+<p><small>Tip: type “save it” and the chat becomes a journal entry.</small></p>
+{% endblock %}

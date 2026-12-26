@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>Reminders</h1>
+<p>Reminders fire in-app (and as browser notifications when you allow them — the browser will ask once).</p>
+<ul>{% for r in reminders %}<li>{{ r.time }} — {{ r.text }} {% if r.enabled %}(on){% else %}(off){% endif %}</li>{% else %}<li>No reminders yet.</li>{% endfor %}</ul>
+<form method="post"><input type="time" name="time" value="20:00" required>
+<input name="text" value="Write in your journal"><button>Add reminder</button></form>
+<script>
+if ('Notification' in window && Notification.permission === 'default') { Notification.requestPermission(); }
+{% for r in reminders %}setTimeout(()=>{ if (Notification.permission==='granted') new Notification('JournalLoop', {body: '{{ r.text|e }}'}); }, 1000);{% endfor %}
+</script>
+{% endblock %}

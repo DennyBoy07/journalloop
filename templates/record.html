@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<h1>Record audio</h1>
+<p>Record in your browser (MediaRecorder). When you stop, the clip downloads — attach it to an entry from the entry page. Real-microphone recording on a phone is not yet tested — you can test it yourself.</p>
+<button id="start">🎙 Start recording</button> <button id="stop" disabled>Stop</button>
+<p><audio id="player" controls></audio></p><p><a id="dl" href="#" download="journal-audio.webm">Download recording</a></p>
+<script>
+let rec, chunks=[];
+document.getElementById('start').onclick = async () => {
+  const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+  rec = new MediaRecorder(stream); chunks=[];
+  rec.ondataavailable = e => chunks.push(e.data);
+  rec.onstop = () => { const blob = new Blob(chunks, {type:'audio/webm'});
+    const url = URL.createObjectURL(blob);
+    document.getElementById('player').src = url;
+    document.getElementById('dl').href = url; };
+  rec.start(); document.getElementById('start').disabled=true; document.getElementById('stop').disabled=false;
+};
+document.getElementById('stop').onclick = () => { rec.stop(); document.getElementById('start').disabled=false; document.getElementById('stop').disabled=true; };
+</script>
+{% endblock %}

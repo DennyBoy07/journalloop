@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>🔒 Journal locked</h1>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+<form method="post"><input type="password" name="passcode" placeholder="Passcode" required> <button>Unlock</button></form>
+<p>Set your passcode in <a href="/settings">Settings</a>. (Touch ID / Face ID are device features — on the web, the passcode lock is the equivalent.)</p>
+{% endblock %}

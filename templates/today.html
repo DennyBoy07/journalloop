@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1>Today — {{ date }}</h1>
+<p>🔥 {{ streak }}-day streak · <strong>Prompt:</strong> {{ prompt }}</p>
+{% if on_this_day %}<section class="card"><h2>On This Day</h2>
+{% for e in on_this_day %}<p><a href="/entry/{{ e.id }}">{{ e.title or '(untitled)' }}</a> — {{ e.created_at[:10] }}</p>{% endfor %}</section>{% endif %}
+{% for e in entries %}<article class="card"><h2><a href="/entry/{{ e.id }}">{{ e.title or '(untitled)' }}</a></h2><div>{{ e.body[:300] | md | safe }}</div></article>
+{% else %}<p>Nothing written yet today. <a href="/entry/new">Write now</a>.</p>{% endfor %}
+{% endblock %}

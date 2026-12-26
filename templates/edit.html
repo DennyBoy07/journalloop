@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>{% if e %}Edit entry{% else %}New entry{% endif %}</h1>
+{% if prompt %}<p><strong>Today's prompt:</strong> {{ prompt }}</p>{% endif %}
+<form method="post">
+<p>Journal: <select name="journal_id">{% for j in journals %}<option value="{{ j.id }}" {% if e and e.journal_id==j.id %}selected{% endif %}>{{ j.name }}</option>{% endfor %}</select>
+Template: <select name="template" onchange="if(this.value){document.getElementById('body').value=this.options[this.selectedIndex].text;}"><option value="">—</option>{% for t in templates %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></p>
+<p><input name="title" placeholder="Title (optional — or use Title Suggestions after saving)" value="{{ e.title if e else '' }}" style="width:100%"></p>
+<p><textarea id="body" name="body" rows="14" style="width:100%" placeholder="Write in Markdown — **bold**, *italic*, # headings…">{{ tpl_body or (e.body if e else '') }}</textarea></p>
+<p>Mood: <select name="mood"><option value="">—</option><option>😄 Happy</option><option>😌 Calm</option><option>😐 Okay</option><option>😔 Sad</option><option>😤 Stressed</option><option>🤩 Excited</option><option>😴 Tired</option></select>
+Tags (comma-separated): <input name="tags" value="{{ e.tags|join(', ') if e else '' }}"></p>
+<p>Location: <input name="location" placeholder="Place name" value="{{ e.location if e else '' }}">
+Latitude: <input name="latitude" type="number" step="any" placeholder="e.g. 51.5">
+Longitude: <input name="longitude" type="number" step="any" placeholder="e.g. -0.12">
+<small>Weather is fetched free (Open-Meteo, no key) when coordinates are given.</small></p>
+<p><label><input type="checkbox" name="favorite" {% if e and e.favorite %}checked{% endif %}> ⭐ Favorite</label></p>
+<p><button>Save entry</button></p></form>
+{% endblock %}

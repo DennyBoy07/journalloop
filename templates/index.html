@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h1>Your journal</h1>
+<p>🔥 {{ streak }}-day streak · <a href="/entry/new">+ New entry</a> · <a href="/record">🎙 Record audio</a> · <a href="/draw">✏️ Draw</a></p>
+<p><strong>Today's prompt:</strong> {{ prompt }}</p>
+{% if on_this_day %}<section class="card"><h2>On This Day</h2>
+{% for e in on_this_day %}<p><a href="/entry/{{ e.id }}">{{ e.title or '(untitled)' }}</a> — {{ e.created_at[:10] }}</p>{% endfor %}</section>{% endif %}
+{% for e in entries %}
+<article class="card"><h2><a href="/entry/{{ e.id }}">{{ e.title or '(untitled)' }}</a>
+{% if e.favorite %}⭐{% endif %}</h2>
+<p class="meta">{{ e.created_at[:16] }}{% if e.location %} · 📍 {{ e.location }}{% endif %}{% if e.weather %} · {{ e.weather }}{% endif %}{% if e.moon_phase %} · 🌙 {{ e.moon_phase }}{% endif %}{% if e.mood %} · {{ e.mood }}{% endif %}</p>
+<div>{{ e.body[:300] | md | safe }}</div>
+<p>{% for t in e.tags %}<span class="tag">{{ t }}</span> {% endfor %}</p></article>
+{% else %}<p>No entries yet. <a href="/entry/new">Write your first entry</a> — or try today's prompt above.</p>{% endfor %}
+{% endblock %}
