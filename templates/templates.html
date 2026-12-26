@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Templates &amp; daily prompts</h1>
+<p><strong>Today's prompt:</strong> {{ prompt }}</p>
+<h2>Templates</h2>
+<ul>{% for t in templates %}<li><strong>{{ t.name }}</strong> — <a href="/entry/new?template={{ t.id }}">Use it</a><pre>{{ t.body }}</pre></li>{% endfor %}</ul>
+<h2>New template</h2>
+<form method="post"><input name="name" placeholder="Template name" required><br>
+<textarea name="body" rows="6" style="width:100%" placeholder="Template body (Markdown)"></textarea><br><button>Create template</button></form>
+{% endblock %}
