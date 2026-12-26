@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ e.title or '(untitled)' }}</h1>
+<p class="meta">{{ e.created_at[:16] }}{% if e.location %} · 📍 {{ e.location }}{% endif %}{% if e.weather %} · {{ e.weather }}{% endif %}{% if e.moon_phase %} · 🌙 {{ e.moon_phase }}{% endif %}{% if e.mood %} · Mood: {{ e.mood }}{% endif %}</p>
+<p>{% for t in e.tags %}<span class="tag">{{ t }}</span> {% endfor %}{% if e.favorite %} ⭐{% endif %}</p>
+<div>{{ e.body | md | safe }}</div>
+{% for m in e.media %}
+{% if m.kind in ('photo','drawing') %}<img src="/uploads/{{ m.filename }}" alt="{{ m.original }}" style="max-width:100%">
+{% elif m.kind == 'video' %}<video controls src="/uploads/{{ m.filename }}" style="max-width:100%"></video>
+{% elif m.kind == 'audio' %}<audio controls src="/uploads/{{ m.filename }}"></audio>
+{% elif m.kind == 'document' %}<p><a href="/uploads/{{ m.filename }}">📄 {{ m.original }}</a></p>{% endif %}
+{% endfor %}
+<form method="post" action="/entry/{{ e.id }}/media" enctype="multipart/form-data">
+<p>Attach (photo / video up to 5 min / audio / PDF — max 30 per entry):
+<input type="file" name="file" required> <button>Upload</button></p></form>
+<section class="card"><h2>✨ Entry Highlights (AI — local, no key needed)</h2><p>{{ highlights }}</p>
+<h3>Title suggestions</h3><ul>{% for t in titles %}<li>{{ t }}</li>{% endfor %}</ul>
+<h3>Go Deeper</h3><ul>{% for q in deeper %}<li>{{ q }}</li>{% endfor %}</ul>
+<p><a href="/ai/entry/{{ e.id }}/cover">🖼 Generated cover image</a> · <a href="/ai/entry/{{ e.id }}/summary">JSON summary</a></p></section>
+<p><a href="/entry/{{ e.id }}/edit">Edit</a> ·
+<form method="post" action="/entry/{{ e.id }}/favorite" style="display:inline"><button>⭐ Toggle favorite</button></form> ·
+<form method="post" action="/entry/{{ e.id }}/delete" style="display:inline" onsubmit="return confirm('Delete this entry?')"><button>Delete</button></form></p>
+{% endblock %}
