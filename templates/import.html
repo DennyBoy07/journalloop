@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block content %}
+<h1>Import</h1>
+{% if done is not none %}<p style="color:green">Imported {{ done }} entries from {{ kind }}.</p>{% endif %}
+<h2>Day One JSON export</h2>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="kind" value="dayone">
+<input type="file" name="file" required> <button>Import Day One JSON</button></form>
+<h2>Instagram archive (exported JSON)</h2>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="kind" value="instagram">
+<input type="file" name="file" required> <button>Import Instagram JSON</button></form>
+<p><small>The original's Instagram auto-importer talks to Instagram's API. JournalLoop imports from an Instagram data export file instead — no Instagram API key needed, and it keeps working when Instagram changes its API.</small></p>
+<h2>Entries by email / text message (mail-in)</h2>
+<form method="post"><input type="hidden" name="kind" value="mailin">
+<textarea name="text" rows="8" style="width:100%" placeholder="Paste a .eml or a text message here. A Subject: line becomes the title."></textarea><br>
+<button>Create entry from pasted email / text</button></form>
+<p><small>The original gives you a private email address to mail entries to. JournalLoop's mail-in inbox is local: paste the email or text here (or forward it to yourself and paste it) — no hosted inbox, no address to leak.</small></p>
+<h2>Integrations</h2>
+<p>IFTTT / Zapier / Strava can POST to this app:</p>
+<pre>POST /webhook/ifttt    {"text": "…"}        → creates an entry
+POST /webhook/zapier   {"text": "…"}        → creates an entry
+POST /webhook/strava   {"name": "Morning Run", "distance": "5 km"} → creates an entry</pre>
+{% endblock %}
